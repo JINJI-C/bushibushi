@@ -1,0 +1,106 @@
+<view class="seasonal-page">
+  <view class="season-tabs">
+    <view class="tab-item {{currentSeason === 'spring' ? 'active' : ''}}" 
+          data-season="spring" 
+          bindtap="switchSeason">
+      <view class="tab-icon spring-icon">春</view>
+      <view class="tab-text">春</view>
+    </view>
+    <view class="tab-item {{currentSeason === 'summer' ? 'active' : ''}}" 
+          data-season="summer" 
+          bindtap="switchSeason">
+      <view class="tab-icon summer-icon">夏</view>
+      <view class="tab-text">夏</view>
+    </view>
+    <view class="tab-item {{currentSeason === 'autumn' ? 'active' : ''}}" 
+          data-season="autumn" 
+          bindtap="switchSeason">
+      <view class="tab-icon autumn-icon">秋</view>
+      <view class="tab-text">秋</view>
+    </view>
+    <view class="tab-item {{currentSeason === 'winter' ? 'active' : ''}}" 
+          data-season="winter" 
+          bindtap="switchSeason">
+      <view class="tab-icon winter-icon">冬</view>
+      <view class="tab-text">冬</view>
+    </view>
+  </view>
+
+  <scroll-view class="terms-scroll" scroll-x="true" show-scrollbar="false">
+    <view class="terms-container">
+      <view class="term-item {{currentTermIndex === index ? 'active' : ''}}" 
+            wx:for="{{seasonTerms}}" 
+            wx:key="index"
+            data-index="{{index}}"
+            bindtap="selectTerm">
+        <view class="term-name">{{item.name}}</view>
+        <view class="term-date">{{item.date}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="term-detail" wx:if="{{currentTermDetail}}">
+    <view class="term-phenology">
+      <view class="phenology-title">物候</view>
+      <view class="phenology-list">
+        <text class="phenology-item" wx:for="{{currentTermDetail.phenology}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+    <view class="term-health">
+      <view class="health-title">养生</view>
+      <view class="health-content">{{currentTermDetail.healthTip}}</view>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <view class="section-title">当令食材</view>
+    <view class="section-count">共 {{foodList.length}} 种</view>
+  </view>
+
+  <view class="food-waterfall">
+    <view class="waterfall-column">
+      <view class="food-card" 
+            wx:for="{{leftColumnFoods}}" 
+            wx:key="id"
+            data-id="{{item.id}}"
+            data-type="food"
+            bindtap="goToDetail">
+        <view class="food-image-wrapper">
+          <image src="{{item.coverImage}}" mode="aspectFill" class="food-image"></image>
+          <view class="food-tags">
+            <text class="food-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+        <view class="food-info">
+          <view class="food-name-row">
+            <text class="food-name">{{item.name}}</text>
+            <text class="food-pinyin">{{item.pinyin}}</text>
+          </view>
+          <view class="food-summary">{{item.summary}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="waterfall-column">
+      <view class="food-card" 
+            wx:for="{{rightColumnFoods}}" 
+            wx:key="id"
+            data-id="{{item.id}}"
+            data-type="food"
+            bindtap="goToDetail">
+        <view class="food-image-wrapper">
+          <image src="{{item.coverImage}}" mode="aspectFill" class="food-image"></image>
+          <view class="food-tags">
+            <text class="food-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+        <view class="food-info">
+          <view class="food-name-row">
+            <text class="food-name">{{item.name}}</text>
+            <text class="food-pinyin">{{item.pinyin}}</text>
+          </view>
+          <view class="food-summary">{{item.summary}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

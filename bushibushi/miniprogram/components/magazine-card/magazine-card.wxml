@@ -1,0 +1,47 @@
+<view class="magazine-card {{layout}} {{hover ? 'hover' : ''}}" bindtap="onTap">
+  <block wx:if="{{layout === 'horizontal'}}">
+    <view class="card-image-wrapper">
+      <image src="{{image}}" mode="aspectFill" class="card-image"></image>
+      <view class="card-badge" wx:if="{{badge}}">{{badge}}</view>
+    </view>
+    <view class="card-content">
+      <view class="card-tags" wx:if="{{tags && tags.length > 0}}">
+        <text class="card-tag" wx:for="{{tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="card-title">{{title}}</view>
+      <view class="card-subtitle" wx:if="{{subtitle}}">{{subtitle}}</view>
+      <view class="card-desc" wx:if="{{description}}">{{description}}</view>
+      <view class="card-footer" wx:if="{{meta}}">
+        <text class="card-meta">{{meta}}</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{layout === 'vertical'}}">
+    <view class="card-image-wrapper vertical">
+      <image src="{{image}}" mode="aspectFill" class="card-image"></image>
+      <view class="card-overlay"></view>
+      <view class="card-overlay-content">
+        <view class="card-badge light" wx:if="{{badge}}">{{badge}}</view>
+        <view class="card-title light">{{title}}</view>
+        <view class="card-subtitle light" wx:if="{{subtitle}}">{{subtitle}}</view>
+      </view>
+    </view>
+    <view class="card-content vertical">
+      <view class="card-desc" wx:if="{{description}}">{{description}}</view>
+      <view class="card-footer">
+        <text class="card-meta">{{meta}}</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card-image-wrapper">
+      <image src="{{image}}" mode="aspectFill" class="card-image"></image>
+    </view>
+    <view class="card-content">
+      <view class="card-title">{{title}}</view>
+      <view class="card-desc" wx:if="{{description}}">{{description}}</view>
+    </view>
+  </block>
+</view>

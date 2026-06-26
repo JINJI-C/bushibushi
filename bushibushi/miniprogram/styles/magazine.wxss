@@ -1,0 +1,105 @@
+.magazine-title {
+  font-size: var(--font-2xl);
+  font-weight: 300;
+  letter-spacing: 8rpx;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.magazine-subtitle {
+  font-size: var(--font-lg);
+  font-weight: 300;
+  letter-spacing: 4rpx;
+  color: var(--text-secondary);
+}
+
+.magazine-heading {
+  font-size: var(--font-xl);
+  font-weight: 500;
+  letter-spacing: 4rpx;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-primary);
+}
+
+.magazine-body {
+  font-size: var(--font-base);
+  line-height: 2;
+  color: var(--text-secondary);
+  letter-spacing: 1rpx;
+}
+
+.magazine-caption {
+  font-size: var(--font-sm);
+  color: var(--text-tertiary);
+  letter-spacing: 2rpx;
+}
+
+.magazine-divider {
+  width: 60rpx;
+  height: 2rpx;
+  background: var(--accent-green);
+  margin: var(--spacing-lg) 0;
+}
+
+.magazine-quote {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-left: 6rpx solid var(--accent-ochre);
+  background: var(--bg-secondary);
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+  line-height: 2;
+}
+
+.magazine-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.magazine-card-hover:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-md);
+}
+
+.magazine-image {
+  width: 100%;
+  display: block;
+}
+
+.magazine-overlay {
+  position: relative;
+}
+
+.magazine-overlay::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 200rpx;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  pointer-events: none;
+}
+
+.magazine-tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  background: var(--accent-green);
+  color: var(--text-inverse);
+  font-size: var(--font-xs);
+  border-radius: var(--radius-sm);
+  letter-spacing: 1rpx;
+}
+
+.magazine-tag-outline {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border: 1rpx solid var(--accent-green);
+  color: var(--accent-green);
+  font-size: var(--font-xs);
+  border-radius: var(--radius-sm);
+  letter-spacing: 1rpx;
+}

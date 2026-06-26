@@ -1,0 +1,258 @@
+.seasonal-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding-bottom: 120rpx;
+}
+
+.season-tabs {
+  display: flex;
+  justify-content: space-around;
+  padding: 32rpx 0;
+  background: var(--bg-card);
+  border-bottom: 1rpx solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.tab-item.active {
+  opacity: 1;
+}
+
+.tab-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #fff;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.spring-icon {
+  background: linear-gradient(135deg, #6B8E5C, #4A6741);
+}
+
+.summer-icon {
+  background: linear-gradient(135deg, #E8A33D, #B5651D);
+}
+
+.autumn-icon {
+  background: linear-gradient(135deg, #D4853F, #A0522D);
+}
+
+.winter-icon {
+  background: linear-gradient(135deg, #6B8E9E, #4A6770);
+}
+
+.tab-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  letter-spacing: 2rpx;
+}
+
+.tab-item.active .tab-text {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.terms-scroll {
+  white-space: nowrap;
+  background: var(--bg-card);
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--border-light);
+}
+
+.terms-container {
+  display: inline-flex;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+
+.term-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 28rpx;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  min-width: 120rpx;
+  transition: all 0.3s ease;
+}
+
+.term-item.active {
+  background: var(--accent-green);
+}
+
+.term-name {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.term-item.active .term-name {
+  color: var(--text-inverse);
+}
+
+.term-date {
+  font-size: 20rpx;
+  color: var(--text-tertiary);
+}
+
+.term-item.active .term-date {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.term-detail {
+  background: var(--bg-card);
+  margin: 24rpx 32rpx;
+  padding: 32rpx;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.term-phenology {
+  margin-bottom: 28rpx;
+}
+
+.phenology-title,
+.health-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+  padding-left: 16rpx;
+  border-left: 4rpx solid var(--accent-green);
+}
+
+.phenology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.phenology-item {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-sm);
+}
+
+.health-content {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 48rpx 32rpx 24rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 2rpx;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+}
+
+.food-waterfall {
+  display: flex;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+
+.waterfall-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.food-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.food-image-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.food-image {
+  width: 100%;
+  display: block;
+}
+
+.food-tags {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.food-tag {
+  font-size: 18rpx;
+  color: var(--text-inverse);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(10px);
+}
+
+.food-info {
+  padding: 20rpx;
+}
+
+.food-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.food-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.food-pinyin {
+  font-size: 20rpx;
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+.food-summary {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

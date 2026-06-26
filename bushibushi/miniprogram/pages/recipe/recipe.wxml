@@ -1,0 +1,100 @@
+<view class="recipe-page">
+  <view class="hero-section">
+    <view class="hero-title">食单</view>
+    <view class="hero-subtitle">RECIPES</view>
+    <view class="hero-desc">应季而食，顺时而烹</view>
+  </view>
+
+  <view class="special-section">
+    <view class="section-header">
+      <view class="section-title">本期专题</view>
+      <view class="section-tag">SPECIAL</view>
+    </view>
+    <view class="special-card" bindtap="goToDetail" data-id="recipe_001" data-type="recipe">
+      <view class="special-image">
+        <image src="/images/recipes/braised-bamboo.jpg" mode="aspectFill" class="special-img"></image>
+        <view class="special-overlay"></view>
+      </view>
+      <view class="special-content">
+        <view class="special-badge">专题策划</view>
+        <view class="special-title">春日尝鲜记</view>
+        <view class="special-subtitle">八道春菜，尝尽春天的味道</view>
+        <view class="special-meta">
+          <text>8 道菜谱</text>
+          <text class="meta-dot">·</text>
+          <text>30分钟</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="category-section">
+    <scroll-view class="category-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="category-list">
+        <view class="category-item {{currentCategory === 'all' ? 'active' : ''}}" 
+              data-category="all"
+              bindtap="switchCategory">
+          全部
+        </view>
+        <view class="category-item {{currentCategory === '家常' ? 'active' : ''}}" 
+              data-category="家常"
+              bindtap="switchCategory">
+          家常
+        </view>
+        <view class="category-item {{currentCategory === '汤羹' ? 'active' : ''}}" 
+              data-category="汤羹"
+              bindtap="switchCategory">
+          汤羹
+        </view>
+        <view class="category-item {{currentCategory === '主食' ? 'active' : ''}}" 
+              data-category="主食"
+              bindtap="switchCategory">
+          主食
+        </view>
+        <view class="category-item {{currentCategory === '甜品' ? 'active' : ''}}" 
+              data-category="甜品"
+              bindtap="switchCategory">
+          甜品
+        </view>
+        <view class="category-item {{currentCategory === '宴客' ? 'active' : ''}}" 
+              data-category="宴客"
+              bindtap="switchCategory">
+          宴客
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="recipe-list-section">
+    <view class="section-header">
+      <view class="section-title">精选食谱</view>
+      <view class="section-count">{{filteredRecipes.length}} 道</view>
+    </view>
+
+    <view class="recipe-list">
+      <view class="recipe-card" 
+            wx:for="{{filteredRecipes}}" 
+            wx:key="id"
+            data-id="{{item.id}}"
+            data-type="recipe"
+            bindtap="goToDetail">
+        <view class="recipe-image-wrapper">
+          <image src="{{item.coverImage}}" mode="aspectFill" class="recipe-image"></image>
+          <view class="recipe-category">{{item.category}}</view>
+        </view>
+        <view class="recipe-content">
+          <view class="recipe-title">{{item.title}}</view>
+          <view class="recipe-subtitle">{{item.subtitle}}</view>
+          <view class="recipe-footer">
+            <view class="recipe-tags">
+              <text class="recipe-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+            <view class="recipe-time">{{item.time}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+</view>

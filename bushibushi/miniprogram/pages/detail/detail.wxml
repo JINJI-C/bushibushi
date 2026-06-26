@@ -1,0 +1,154 @@
+<view class="detail-page">
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-title">{{detailData.name || detailData.title}}</view>
+    <view class="nav-share" bindtap="onShare">
+      <text class="share-icon">⤴</text>
+    </view>
+  </view>
+
+  <view class="hero-image">
+    <image src="{{detailData.coverImage}}" mode="aspectFill" class="hero-img"></image>
+    <view class="hero-overlay"></view>
+    <view class="hero-content">
+      <view class="hero-tags" wx:if="{{detailData.tags}}">
+        <text class="hero-tag" wx:for="{{detailData.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="hero-name">{{detailData.name || detailData.title}}</view>
+      <view class="hero-subtitle" wx:if="{{detailData.pinyin}}">{{detailData.pinyin}}</view>
+      <view class="hero-subtitle" wx:if="{{detailData.subtitle}}">{{detailData.subtitle}}</view>
+    </view>
+  </view>
+
+  <view class="content-wrapper">
+    <view class="summary-section">
+      <view class="summary-text">{{detailData.summary}}</view>
+    </view>
+
+    <view class="divider"></view>
+
+    <block wx:if="{{type === 'food'}}">
+      <view class="section">
+        <view class="section-title">简介</view>
+        <view class="section-content">{{detailData.description}}</view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">营养价值</view>
+        <view class="nutrition-grid">
+          <view class="nutrition-item" wx:for="{{detailData.nutrition}}" wx:key="name">
+            <view class="nutrition-value">{{item.value}}</view>
+            <view class="nutrition-name">{{item.name}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">养生功效</view>
+        <view class="benefits-list">
+          <view class="benefit-item" wx:for="{{detailData.benefits}}" wx:key="*this">
+            <view class="benefit-dot"></view>
+            <text class="benefit-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">食用小贴士</view>
+        <view class="tips-box">
+          <text class="tips-icon">💡</text>
+          <text class="tips-text">{{detailData.tips}}</text>
+        </view>
+      </view>
+
+      <view class="section" wx:if="{{relatedRecipes.length > 0}}">
+        <view class="section-title">相关食谱</view>
+        <scroll-view class="related-scroll" scroll-x="true" show-scrollbar="false">
+          <view class="related-list">
+            <view class="related-item" 
+                  wx:for="{{relatedRecipes}}" 
+                  wx:key="id"
+                  data-id="{{item.id}}"
+                  data-type="recipe"
+                  bindtap="goToDetail">
+              <view class="related-image">
+                <image src="{{item.coverImage}}" mode="aspectFill" class="related-img"></image>
+              </view>
+              <view class="related-title">{{item.title}}</view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </block>
+
+    <block wx:if="{{type === 'recipe'}}">
+      <view class="section">
+        <view class="section-title">食材清单</view>
+        <view class="ingredients-list">
+          <view class="ingredient-item" wx:for="{{detailData.ingredients}}" wx:key="name">
+            <view class="ingredient-dot"></view>
+            <text class="ingredient-name">{{item.name}}</text>
+            <view class="ingredient-spacer"></view>
+            <text class="ingredient-amount">{{item.amount}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">制作步骤</view>
+        <view class="steps-list">
+          <view class="step-item" wx:for="{{detailData.steps}}" wx:key="step">
+            <view class="step-number">{{item.step}}</view>
+            <view class="step-content">{{item.content}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-title">小贴士</view>
+        <view class="tips-box">
+          <text class="tips-icon">💡</text>
+          <text class="tips-text">{{detailData.tips}}</text>
+        </view>
+      </view>
+
+      <view class="section" wx:if="{{relatedFoods.length > 0}}">
+        <view class="section-title">相关食材</view>
+        <scroll-view class="related-scroll" scroll-x="true" show-scrollbar="false">
+          <view class="related-list">
+            <view class="related-item" 
+                  wx:for="{{relatedFoods}}" 
+                  wx:key="id"
+                  data-id="{{item.id}}"
+                  data-type="food"
+                  bindtap="goToDetail">
+              <view class="related-image">
+                <image src="{{item.coverImage}}" mode="aspectFill" class="related-img"></image>
+              </view>
+              <view class="related-title">{{item.name}}</view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </block>
+
+    <view class="footer">
+      <view class="footer-divider"></view>
+      <view class="footer-text">不时不食</view>
+      <view class="footer-subtitle">FOOD IN SEASON</view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="action-item" bindtap="toggleFavorite">
+      <text class="action-icon">{{isFavorite ? '♥' : '♡'}}</text>
+      <text class="action-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="action-item" bindtap="onShare">
+      <text class="action-icon">⤴</text>
+      <text class="action-text">分享</text>
+    </view>
+  </view>
+</view>

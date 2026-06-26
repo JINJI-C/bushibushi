@@ -1,0 +1,17 @@
+<view class="season-banner season-{{season}}">
+  <view class="banner-bg"></view>
+  <view class="banner-content">
+    <view class="season-label">{{seasonName}}日</view>
+    <view class="term-name">{{termName}}</view>
+    <view class="term-pinyin">{{termPinyin}}</view>
+    <view class="term-date">{{termDate}}</view>
+    <view class="term-phenology" wx:if="{{phenology && phenology.length > 0}}">
+      <text class="phenology-text" wx:for="{{phenology}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+  <view class="banner-decoration">
+    <view class="deco-circle circle-1"></view>
+    <view class="deco-circle circle-2"></view>
+    <view class="deco-circle circle-3"></view>
+  </view>
+</view>

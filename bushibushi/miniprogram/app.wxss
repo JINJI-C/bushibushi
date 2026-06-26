@@ -1,0 +1,72 @@
+@import "./styles/variables.wxss";
+@import "./styles/magazine.wxss";
+
+page {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.8;
+  box-sizing: border-box;
+}
+
+view, text, image {
+  box-sizing: border-box;
+}
+
+.container {
+  padding: 40rpx 32rpx;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 48rpx;
+  font-weight: 300;
+  letter-spacing: 4rpx;
+  margin-bottom: 48rpx;
+  color: var(--text-primary);
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+  margin: 64rpx 0 32rpx 0;
+  padding-left: 24rpx;
+  border-left: 6rpx solid var(--accent-green);
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

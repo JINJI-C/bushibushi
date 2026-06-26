@@ -1,0 +1,85 @@
+<view class="index-page">
+  <view class="hero-section">
+    <view class="hero-content">
+      <view class="hero-season">{{currentSeasonName}}·{{currentTermName}}</view>
+      <view class="hero-title">不时不食</view>
+      <view class="hero-subtitle">顺四时，食应季</view>
+      <view class="hero-desc">{{termDescription}}</view>
+      <view class="hero-poem">
+        <text class="poem-text">"{{termPoem}}"</text>
+        <text class="poem-author">—— {{termPoemAuthor}}</text>
+      </view>
+    </view>
+    <view class="hero-decoration"></view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-header">
+      <view class="section-title">本期导读</view>
+      <view class="section-more">查看全部 →</view>
+    </view>
+
+    <scroll-view class="guide-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="guide-item" wx:for="{{guideList}}" wx:key="id">
+        <view class="guide-image">
+          <image src="{{item.image}}" mode="aspectFill" class="guide-img"></image>
+        </view>
+        <view class="guide-info">
+          <view class="guide-tag">{{item.tag}}</view>
+          <view class="guide-title">{{item.title}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-header">
+      <view class="section-title">当令食材</view>
+      <view class="section-more" bindtap="goToSeasonal">更多时令 →</view>
+    </view>
+
+    <view class="seasonal-foods">
+      <view class="food-card" wx:for="{{seasonalFoods}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}" data-type="food">
+        <view class="food-image-wrapper">
+          <image src="{{item.coverImage}}" mode="aspectFill" class="food-image"></image>
+          <view class="food-category">{{item.category}}</view>
+        </view>
+        <view class="food-info">
+          <view class="food-name">{{item.name}}</view>
+          <view class="food-pinyin">{{item.pinyin}}</view>
+          <view class="food-summary">{{item.summary}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-section">
+    <view class="section-header">
+      <view class="section-title">当季食单</view>
+      <view class="section-more" bindtap="goToRecipe">更多食谱 →</view>
+    </view>
+
+    <scroll-view class="recipe-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="recipe-card" wx:for="{{seasonalRecipes}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}" data-type="recipe">
+        <view class="recipe-image-wrapper">
+          <image src="{{item.coverImage}}" mode="aspectFill" class="recipe-image"></image>
+        </view>
+        <view class="recipe-info">
+          <view class="recipe-title">{{item.title}}</view>
+          <view class="recipe-subtitle">{{item.subtitle}}</view>
+          <view class="recipe-meta">
+            <text class="meta-item">{{item.difficulty}}</text>
+            <text class="meta-divider">·</text>
+            <text class="meta-item">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="content-section footer-section">
+    <view class="footer-divider"></view>
+    <view class="footer-text">不时不食 · 顺时而食</view>
+    <view class="footer-subtext">FOOD IN SEASON</view>
+  </view>
+</view>

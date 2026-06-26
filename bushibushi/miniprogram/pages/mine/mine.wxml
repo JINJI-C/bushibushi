@@ -1,0 +1,115 @@
+<view class="mine-page">
+  <view class="header-section">
+    <view class="header-bg"></view>
+    <view class="user-info">
+      <view class="avatar-wrapper">
+        <view class="avatar-placeholder">
+          <text class="avatar-icon">🍃</text>
+        </view>
+      </view>
+      <view class="user-text">
+        <view class="user-name">不时不食</view>
+        <view class="user-desc">顺四时，食应季</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-section">
+    <view class="stat-item">
+      <view class="stat-number">{{favoriteCount}}</view>
+      <view class="stat-label">收藏</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-number">{{viewCount}}</view>
+      <view class="stat-label">浏览</view>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <view class="stat-number">{{shareCount}}</view>
+      <view class="stat-label">分享</view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-title">我的收藏</view>
+    <view class="menu-item" bindtap="goToFavorites" data-type="food">
+      <view class="menu-left">
+        <text class="menu-icon">🥬</text>
+        <text class="menu-text">收藏的食材</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="goToFavorites" data-type="recipe">
+      <view class="menu-left">
+        <text class="menu-icon">🍳</text>
+        <text class="menu-text">收藏的食谱</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-title">节气提醒</view>
+    <view class="menu-item">
+      <view class="menu-left">
+        <text class="menu-icon">🔔</text>
+        <text class="menu-text">节气提醒</text>
+      </view>
+      <view class="menu-right">
+        <switch checked="{{reminderEnabled}}" bindchange="toggleReminder" color="#4A6741" />
+      </view>
+    </view>
+    <view class="menu-item" bindtap="goToSeasonSettings">
+      <view class="menu-left">
+        <text class="menu-icon">📅</text>
+        <text class="menu-text">关注节气</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-title">更多</view>
+    <view class="menu-item" bindtap="goToAbout">
+      <view class="menu-left">
+        <text class="menu-icon">📖</text>
+        <text class="menu-text">关于我们</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="goToFeedback">
+      <view class="menu-left">
+        <text class="menu-icon">💬</text>
+        <text class="menu-text">意见反馈</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="showSettings">
+      <view class="menu-left">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <view class="footer-divider"></view>
+    <view class="footer-text">不时不食</view>
+    <view class="footer-version">v 1.0.0</view>
+    <view class="footer-subtitle">FOOD IN SEASON</view>
+  </view>
+</view>

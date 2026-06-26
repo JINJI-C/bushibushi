@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/seasonal/seasonal",
+    "pages/recipe/recipe",
+    "pages/detail/detail",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FAF8F5",
+    "navigationBarTitleText": "不时不食",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF8F5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A6741",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/seasonal/seasonal",
+        "text": "时令",
+        "iconPath": "images/tabbar/seasonal.png",
+        "selectedIconPath": "images/tabbar/seasonal-active.png"
+      },
+      {
+        "pagePath": "pages/recipe/recipe",
+        "text": "食单",
+        "iconPath": "images/tabbar/recipe.png",
+        "selectedIconPath": "images/tabbar/recipe-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

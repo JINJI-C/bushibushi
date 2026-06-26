@@ -1,0 +1,16 @@
+<view class="food-item" bindtap="onTap">
+  <view class="food-avatar">
+    <image src="{{image}}" mode="aspectFill" class="food-img"></image>
+  </view>
+  <view class="food-info">
+    <view class="food-name-row">
+      <text class="food-name">{{name}}</text>
+      <text class="food-pinyin">{{pinyin}}</text>
+    </view>
+    <view class="food-tags" wx:if="{{tags && tags.length > 0}}">
+      <text class="food-tag" wx:for="{{tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="food-summary">{{summary}}</view>
+  </view>
+  <view class="food-arrow">›</view>
+</view>
